@@ -1,0 +1,174 @@
+{
+  "dag": "environmental-medallion-lakehouse",
+  "status": "SUCCESS",
+  "total_duration_sec": 14.321,
+  "tasks": [
+    {
+      "task_id": "bronze_weather",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_sec": 5.291,
+      "metadata": {
+        "source": "weather",
+        "partition": "/Users/zen/.gemini/antigravity/brain/9689dc43-5999-4548-9c8a-2db7de1feaf2/scratch/lakehouse-cdc-engine/data/bronze/source=weather/ingest_date=2026-12-02/part-000.jsonl",
+        "records": 576,
+        "sha256": "5189a7f642d4cece"
+      }
+    },
+    {
+      "task_id": "bronze_aqi",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_sec": 8.773,
+      "metadata": {
+        "source": "air_quality",
+        "partition": "/Users/zen/.gemini/antigravity/brain/9689dc43-5999-4548-9c8a-2db7de1feaf2/scratch/lakehouse-cdc-engine/data/bronze/source=air_quality/ingest_date=2026-12-02/part-000.jsonl",
+        "records": 576,
+        "sha256": "dd67f5d7e3d44056"
+      }
+    },
+    {
+      "task_id": "silver_join_dq",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_sec": 0.013,
+      "metadata": {
+        "silver_file": "/Users/zen/.gemini/antigravity/brain/9689dc43-5999-4548-9c8a-2db7de1feaf2/scratch/lakehouse-cdc-engine/data/silver/environmental_hourly.jsonl",
+        "dlq_file": "/Users/zen/.gemini/antigravity/brain/9689dc43-5999-4548-9c8a-2db7de1feaf2/scratch/lakehouse-cdc-engine/data/quarantine/dlq.jsonl",
+        "valid_records": 576,
+        "quarantined_records": 0,
+        "duplicates_dropped": 0
+      }
+    },
+    {
+      "task_id": "gold_star_schema_sql",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_sec": 0.011,
+      "metadata": {
+        "scd2_inserted": 8,
+        "scd2_versioned": 0,
+        "merged_batch": 576,
+        "total_fact_rows": 576,
+        "watermark": "2026-12-02T23:00",
+        "rolling_rows": 576
+      }
+    },
+    {
+      "task_id": "publish_dashboard",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "duration_sec": 0.233,
+      "metadata": {
+        "dashboard_png": "/Users/zen/.gemini/antigravity/brain/9689dc43-5999-4548-9c8a-2db7de1feaf2/scratch/lakehouse-cdc-engine/results/lakehouse_dashboard.png",
+        "cities_plotted": 8
+      }
+    }
+  ],
+  "city_kpis": [
+    {
+      "city_id": "BOM",
+      "city_name": "Mumbai",
+      "region": "APAC",
+      "observations": 72,
+      "avg_temp_c": 27.52,
+      "min_temp_c": 21.4,
+      "max_temp_c": 33.5,
+      "avg_humidity_pct": 53.0,
+      "avg_pm2_5": 82.18,
+      "peak_us_aqi": 239,
+      "pollution_rank": 1
+    },
+    {
+      "city_id": "TYO",
+      "city_name": "Tokyo",
+      "region": "APAC",
+      "observations": 72,
+      "avg_temp_c": 11.23,
+      "min_temp_c": 4.4,
+      "max_temp_c": 18.3,
+      "avg_humidity_pct": 69.7,
+      "avg_pm2_5": 55.83,
+      "peak_us_aqi": 158,
+      "pollution_rank": 2
+    },
+    {
+      "city_id": "BER",
+      "city_name": "Berlin",
+      "region": "EMEA",
+      "observations": 72,
+      "avg_temp_c": 1.65,
+      "min_temp_c": -1.4,
+      "max_temp_c": 5.7,
+      "avg_humidity_pct": 79.7,
+      "avg_pm2_5": 20.8,
+      "peak_us_aqi": 77,
+      "pollution_rank": 3
+    },
+    {
+      "city_id": "SIN",
+      "city_name": "Singapore",
+      "region": "APAC",
+      "observations": 72,
+      "avg_temp_c": 27.0,
+      "min_temp_c": 23.7,
+      "max_temp_c": 33.4,
+      "avg_humidity_pct": 86.8,
+      "avg_pm2_5": 16.64,
+      "peak_us_aqi": 69,
+      "pollution_rank": 4
+    },
+    {
+      "city_id": "NYC",
+      "city_name": "New York",
+      "region": "AMER",
+      "observations": 72,
+      "avg_temp_c": 7.45,
+      "min_temp_c": 0.9,
+      "max_temp_c": 14.2,
+      "avg_humidity_pct": 65.5,
+      "avg_pm2_5": 13.34,
+      "peak_us_aqi": 83,
+      "pollution_rank": 5
+    },
+    {
+      "city_id": "SYD",
+      "city_name": "Sydney",
+      "region": "APAC",
+      "observations": 72,
+      "avg_temp_c": 22.0,
+      "min_temp_c": 16.9,
+      "max_temp_c": 32.4,
+      "avg_humidity_pct": 62.8,
+      "avg_pm2_5": 12.3,
+      "peak_us_aqi": 64,
+      "pollution_rank": 6
+    },
+    {
+      "city_id": "SFO",
+      "city_name": "San Francisco",
+      "region": "AMER",
+      "observations": 72,
+      "avg_temp_c": 13.76,
+      "min_temp_c": 10.9,
+      "max_temp_c": 16.4,
+      "avg_humidity_pct": 84.0,
+      "avg_pm2_5": 6.79,
+      "peak_us_aqi": 51,
+      "pollution_rank": 7
+    },
+    {
+      "city_id": "LON",
+      "city_name": "London",
+      "region": "EMEA",
+      "observations": 72,
+      "avg_temp_c": 11.47,
+      "min_temp_c": 8.0,
+      "max_temp_c": 13.2,
+      "avg_humidity_pct": 91.1,
+      "avg_pm2_5": 3.84,
+      "peak_us_aqi": 41,
+      "pollution_rank": 8
+    }
+  ]
+}
